@@ -1,0 +1,12 @@
+[Unit]
+Description=TechNexion TEVS camera initialization
+After=systemd-modules-load.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/camera0-init.sh
+RemainAfterExit=yes
+TimeoutStartSec=20
+
+[Install]
+WantedBy=multi-user.target
