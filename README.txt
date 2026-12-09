@@ -19,6 +19,13 @@ cp device-tree/imx95-var-dart-sonata-pco.dts ~/imx95-var-dart-linux/arch/arm64/b
 
 code ~/imx95-var-dart-linux/arch/arm64/boot/dts/freescale/imx95-var-dart-sonata-pco.dts
 
+code ~/imx95-var-dart-linux/arch/arm64/boot/dts/freescale/Makefile
+# ---------------------------------------
+dtb-$(CONFIG_ARCH_MXC) += imx95-var-dart-sonata-pco.dtb
+# ---------------------------------------
+
+make -j$(nproc) dtbs
+
 scp ~/imx95-var-dart-linux/arch/arm64/boot/dts/freescale/imx95-var-dart-sonata-pco.dtb root@192.168.3.11:/boot/
 
 # U-boot:
