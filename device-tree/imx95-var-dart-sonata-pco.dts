@@ -163,3 +163,32 @@
 &csi_pixel_formatter_1 {
 	status = "disabled";
 };
+
+
+	/* Disable WiFi */
+&usdhc3 {
+	status = "disabled";
+};
+
+	/* Disable Bluetooth */
+&lpuart5 {
+	bluetooth {
+		status = "disabled";
+	};
+};
+
+	/* Disable WiFi power */
+&wifi_pwrseq {
+	pinctrl-names = "default";
+	pinctrl-0 = <&pinctrl_usdhc3_gpio>;
+};
+
+	/* Disable WiFi and Bluetooth power */
+&gpio4 {
+	bt_off_hog: bt-off-hog {
+		gpio-hog;
+		gpios = <28 GPIO_ACTIVE_HIGH>;
+		output-low;
+		line-name = "BT_EN_OFF";
+	};
+};
